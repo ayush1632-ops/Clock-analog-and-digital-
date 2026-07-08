@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        #whole {
+            transform: scale(1.2);
+        }
+
+        .clock {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: yellowgreen;
+        }
+
+        .hour {
+            position: absolute;
+            width: 30%;
+            height: 30%;
+            text-align: center;
+            transform: rotate(calc(var(--i) * 30deg))
+        }
+
+        .hour span {
+            display: inline-block;
+            transform: rotate(calc(var(--i) * -30deg));
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+
+<body class="bg-gray-800 flex justify-center items-center h-screen flex-col">
+    <p class="text-white text-3xl"> CLOCK</p>
+    <p class="text-white"> This is a real time Analog and digital clock</p>
+
+
+    <div id="whole" class="flex justify-center items-center h-screen flex-col gap-10">
+        <div class="clock" class="flex justify-center items-center bg-yellow-500">
+
+
+            <div class="w-[200px] h-[200px] rounded-[100px] bg-red-700  flex justify-center items-center"
+                class="circle">
+                <div class="w-[180px] h-[180px] rounded-[100px] bg-white  flex justify-center items-center">
+
+
+                    <div id="hou" class=" absolute w-[5px] h-[140px] rounded-[5px]  flex justify-center">
+                        <div class="absolute w-[8px] h-[70px] rounded-[5px] bg-black  flex items-center">
+                        </div>
+                    </div>
+                    <div id="minu" class="absolute w-[5px] h-[170px] rounded-[5px]  flex justify-center">
+                        <div class="absolute w-[6px] h-[90px] rounded-[5px] bg-blue-700  flex items-center">
+
+                        </div>
+                    </div>
+                    <div id="seco" class="w-[5px] h-[180px] rounded-[5px]  flex justify-center">
+                        <div class=" w-[4px] h-[110px]   rounded-[5px] bg-red-600 flex items-center justify-center">
+                            <div class=" absolute w-2.5 h-2.5 bg-red-600 rounded-3xl mt-[70px] "></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="hour" style="--i: 1;"><span>1</span></div>
+            <div class="hour" style="--i: 2;"><span>2</span></div>
+            <div class="hour" style="--i: 3;"><span>3</span></div>
+            <div class="hour" style="--i: 4;"><span>4</span></div>
+            <div class="hour" style="--i: 5;"><span>5</span></div>
+            <div class="hour" style="--i: 6;"><span>6</span></div>
+            <div class="hour" style="--i: 7;"><span>7</span></div>
+            <div class="hour" style="--i: 8;"><span>8</span></div>
+            <div class="hour" style="--i: 9;"><span>9</span></div>
+            <div class="hour" style="--i: 10;"><span>10</span></div>
+            <div class="hour" style="--i: 11;"><span>11</span></div>
+            <div class="hour" style="--i: 12;"><span>12</span></div>
+        </div>
+
+        <div id="time"
+            class="w-[300px] h-12 bg-blue-300 rounded-[100px] flex justify-center items-center border-[5px] border-indigo-400 ">
+            Time:
+        </div>
+
+
+
+    </div>
+
+
+    <script>
+        const tmshow = document.getElementById("time")
+        const hhand = document.getElementById("hou")
+        const mhand = document.getElementById("minu")
+        const shand = document.getElementById("seco")
+
+        const tm = new Date()
+        const hour = tm.getHours()
+        const min = tm.getMinutes()
+        const sec = tm.getSeconds()
+
+        let i = 0
+
+        function currtime() {
+            const tm = new Date()
+            const hour = tm.getHours()
+            const min = tm.getMinutes()
+            const sec = tm.getSeconds()
+            tmshow.textContent = `Time : ${hour}:${min}:${sec}`;
+            i+=1  // or i++ or i=i+1
+            console.log("run1", i)
+        }
+        setInterval(currtime, 1000);
+
+
+        function updateClock() {
+            const now = new Date();
+
+            const seconds = now.getSeconds() + now.getMilliseconds() / 1000;
+            const minutes = now.getMinutes() + seconds / 60;
+            const hours = (now.getHours() % 12) + minutes / 60;
+
+            shand.style.transform = ` rotate(${seconds * 6}deg)`;
+            mhand.style.transform = ` rotate(${minutes * 6}deg)`;
+            hhand.style.transform = ` rotate(${hours * 30}deg)`;
+
+            // requestAnimationFrame(updateClock); //for smoother animation than setinterval
+            console.log("run2", i)
+        }
+        updateClock(); //clock start on page load bcz setinterval will wait for 1 sec before first execution
+        setInterval(updateClock, 1000);
+    </script>
+
+
+</body>
+</html>
